@@ -21,6 +21,7 @@ SPDX-License-Identifier: MIT
 		// Users to add ports here
 		inout w1_bus,
 		output wire w1_irq,
+		output wire w1_bus_o,
 
 		// User ports ends
 		// Do not modify the ports beyond this line
@@ -77,7 +78,8 @@ SPDX-License-Identifier: MIT
 		.S_AXI_RVALID(s00_axi_rvalid),
 		.S_AXI_RREADY(s00_axi_rready),
 		.w1_bus(w1_bus),
-		.w1_irq(w1_irq)
+		.w1_irq(w1_irq),
+		.w1_bus_o(w1_bus_o)
 	);
 
 	// Add user logic here

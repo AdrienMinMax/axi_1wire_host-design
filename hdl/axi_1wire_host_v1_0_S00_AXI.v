@@ -20,6 +20,7 @@ SPDX-License-Identifier: MIT
 		// Users to add ports here
 		inout w1_bus,
 		output reg w1_irq,
+		output reg w1_bus_o,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -477,6 +478,11 @@ SPDX-License-Identifier: MIT
 	// Add user logic here
 	assign ctrl_reset 	= slv_reg1[31];
 	assign go			= slv_reg1[0];
+	
+	always @(from_dq)
+	begin
+		w1_bus_o <= from_dq;
+	end  
 	
 	// (done & done_irq_en) | (ready & ready_irq_en) will raise an irq
 	always @ ( posedge S_AXI_ACLK )
